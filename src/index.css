@@ -1,10 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-script: "Great Vibes", "Alex Brush", cursive;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-arabic: "Amiri", "Cormorant Garamond", serif;
+  --font-script: "Great Vibes", "Alex Brush", "Noto Sans Devanagari", cursive;
+  --font-serif: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
 
   --color-parchment: #f4ede0;
   --color-parchment-deep: #eae0cd;
@@ -32,11 +31,6 @@
       radial-gradient(circle at 20% 10%, rgba(255, 252, 245, 0.55) 0%, transparent 45%),
       radial-gradient(circle at 80% 90%, rgba(215, 200, 174, 0.45) 0%, transparent 50%);
     min-height: 100vh;
-  }
-
-  [dir="rtl"] body,
-  [dir="rtl"] {
-    font-family: var(--font-arabic);
   }
 }
 

@@ -1,4 +1,4 @@
-export type Language = 'en' | 'ar';
+export type Language = 'en' | 'hi';
 
 export interface TimelineEvent {
   time: string;
@@ -18,14 +18,12 @@ export interface InviteContent {
   scrollCue: string;
   tapToOpen: string;
   doorSubtitle: string;
+  monogram: string;
   eyebrow: string;
   groomName: string;
-  groomLineage: string;
-  groomCredentials: string;
   ampersand: string;
   brideName: string;
-  brideLineage: string;
-  brideCredentials: string;
+  heroDateLine: string;
   welcomeMessage: string;
   scratch: {
     heading: string;
@@ -57,6 +55,10 @@ export interface InviteContent {
     address: string;
     openMaps: string;
     directionsHint: string;
+    homeVenueLabel: string;
+    homeVenueName: string;
+    homeVenueAddress: string;
+    homeVenueMaps: string;
   };
   dressCode: {
     heading: string;
@@ -68,18 +70,6 @@ export interface InviteContent {
   preWedding: {
     heading: string;
     groups: TimelineGroup[];
-  };
-  transportation: {
-    heading: string;
-    description: string;
-  };
-  accommodation: {
-    heading: string;
-    descriptionPrefix: string;
-    code: string;
-    descriptionSuffix: string;
-    copyCode: string;
-    copied: string;
   };
   gifts: {
     heading: string;
@@ -107,48 +97,48 @@ export interface InviteContent {
     closing: string;
     couple: string;
     brand: string;
-    useDesign: string;
     backToTop: string;
     replayDoors: string;
   };
 }
 
-export const EVENT_ISO_START = '2027-01-31T10:30:00Z';
-export const EVENT_ISO_END = '2027-01-31T16:30:00Z';
+// Friday, 18 December 2026 at 7:00 PM IST (+05:30)
+export const EVENT_ISO_START = '2026-12-18T19:00:00+05:30';
 
 export const VENUE_COORDS = {
-  lat: 51.509865,
-  lng: -0.118092,
-  query: 'Grand Palace Hall, Central London, UK',
+  lat: 21.1865,
+  lng: 79.134,
+  query:
+    'Royal Celebration Naka No 2, Near Shagun Lawn, Kamptee Road, Nagpur 440026',
+  homeQuery:
+    'Ashirwad, Plot No. 77 Anupam Society, Friends Colony, Katol Road, Nagpur 440013',
 };
 
 export const INVITE_CONTENT: Record<Language, InviteContent> = {
   en: {
-    langLabel: 'العربية',
+    langLabel: 'हिन्दी',
     musicPlay: 'Play Music',
     musicMute: 'Pause Music',
     scrollCue: 'Scroll to Open',
     tapToOpen: 'Tap to Open',
     doorSubtitle: 'Wedding Invitation',
-    eyebrow: "We're getting married",
-    groomName: 'Zayn',
-    groomLineage: 'Son of Mr. & Mrs. Malik',
-    groomCredentials: 'B.E., M.S. Data Scientist',
+    monogram: 'M & A',
+    eyebrow: 'Seeking Your Blessings',
+    groomName: 'Mayuresh',
     ampersand: '&',
-    brideName: 'Nora',
-    brideLineage: 'Daughter of Mr. & Mrs. Nasser',
-    brideCredentials: 'MBBS, M.D Pediatrician',
+    brideName: 'Anuja',
+    heroDateLine: 'Friday, 18 December 2026 · 7:00 PM',
     welcomeMessage:
-      'We are honored to welcome you to the Wedding ceremony of Zayn & Nora. As they begin their journey together in faith and love, we thank you for being part of this blessed occasion ❤',
+      'Mayuresh & Anuja seek your blessings as they unite in sacred marriage and celebrate this auspicious occasion. We cordially invite you to join us in warmth, joy, and togetherness ❤',
     scratch: {
       heading: 'Scratch to Reveal',
       hint: 'Gently rub the heart with your finger or cursor',
       revealAll: 'Reveal All',
       reset: 'Scratch Again',
       youreInvited: "You're Invited!",
-      date: 'January 31, 2027',
-      day: 'Sunday',
-      time: '10:30 AM',
+      date: 'December 18, 2026',
+      day: 'Friday',
+      time: '7:00 PM',
       saveTheDate: 'Save the Date (.ics)',
       addGoogleCalendar: 'Add to Google Calendar',
     },
@@ -161,30 +151,16 @@ export const INVITE_CONTENT: Record<Language, InviteContent> = {
       celebrationBegun: 'The celebration has begun!',
     },
     timeline: {
-      heading: 'Program Timeline',
+      heading: 'Wedding Program',
       groups: [
         {
-          date: 'Sunday, Jan 31, 2027',
+          date: 'Friday, Dec 18, 2026',
           events: [
             {
-              time: '10:00 AM',
-              title: 'Guest Arrival',
-              subtitle: 'We welcome you.. ❤',
-            },
-            {
-              time: '10:30 AM',
-              title: 'Wedding Ceremony',
-              subtitle: 'Your presence means a lot!',
-            },
-          ],
-        },
-        {
-          date: 'Tuesday, Feb 2, 2027',
-          events: [
-            {
-              time: '7:30 PM',
-              title: 'Reception',
-              subtitle: 'Dinner, music & joyful celebration',
+              time: '7:00 PM',
+              title: 'Sacred Wedding Ceremony',
+              subtitle:
+                'Royal Celebration, Naka No. 2, Near Shagun Lawn, Kamptee Road, Nagpur',
             },
           ],
         },
@@ -192,61 +168,61 @@ export const INVITE_CONTENT: Record<Language, InviteContent> = {
     },
     venue: {
       heading: 'Venue',
-      name: 'Grand Palace Hall',
-      address: 'City centre, London',
+      name: 'Royal Celebration, Naka No. 2',
+      address: 'Near Shagun Lawn, Kamptee Road, Nagpur - 440026',
       openMaps: 'Open in Google Maps',
-      directionsHint: 'Central London · Easy Underground & Shuttle Access',
+      directionsHint: 'Wedding Ceremony & Sangeet Night Venue',
+      homeVenueLabel: 'Mehendi & Haldi Venue',
+      homeVenueName: 'Ashirwad, Plot No. 77',
+      homeVenueAddress:
+        'Anupam Society, Friends Colony, Katol Road, Nagpur - 440013',
+      homeVenueMaps: 'Directions to Ashirwad',
     },
     dressCode: {
       heading: 'Dress Code',
       womenLabel: 'Women',
-      womenDesc: 'Elegant formal attire in pastel or jewel tones',
+      womenDesc:
+        'Traditional ethnic attire, saree, lehenga, or festive pastel & jewel tones',
       menLabel: 'Men',
-      menDesc: 'Suit or traditional formal wear',
+      menDesc: 'Kurta-pajama, sherwani, bandhgala, or formal suit',
     },
     preWedding: {
       heading: 'Pre-Wedding Events',
       groups: [
         {
-          date: 'Thursday, Jan 28, 2027',
+          date: 'Wednesday, Dec 16, 2026',
           events: [
             {
-              time: '8:30 PM',
-              title: 'Mahendi',
-              subtitle: "At Bride's House",
+              time: 'Daytime',
+              title: "Anuja's Mehendi Ceremony",
+              subtitle:
+                'Ashirwad, Plot No. 77, Anupam Society, Friends Colony, Katol Road, Nagpur',
             },
           ],
         },
         {
-          date: 'Friday, Jan 29, 2027',
+          date: 'Thursday, Dec 17, 2026',
           events: [
             {
-              time: '8:00 PM',
-              title: 'Haldi',
-              subtitle: "At Groom's House",
+              time: '12:00 PM',
+              title: 'Haldi Ceremony',
+              subtitle:
+                'Ashirwad, Plot No. 77, Anupam Society, Friends Colony, Katol Road, Nagpur - 440013',
+            },
+            {
+              time: 'Evening',
+              title: 'Sangeet Night',
+              subtitle:
+                'Royal Celebration, Naka No. 2, Near Shagun Lawn, Kamptee Road, Nagpur - 440026',
             },
           ],
         },
       ],
     },
-    transportation: {
-      heading: 'Transportation',
-      description:
-        'Shuttle service will be available from the city center to the venue. Pickup point: Central Station at 3:30 PM.',
-    },
-    accommodation: {
-      heading: 'Accommodation',
-      descriptionPrefix:
-        'Special rates at The Grand Palace Hotel (5 min from venue). Use code ',
-      code: 'WEDDING2026',
-      descriptionSuffix: ' when booking.',
-      copyCode: 'Copy Code',
-      copied: 'Copied!',
-    },
     gifts: {
-      heading: 'Gifts',
+      heading: 'Blessings & Wishes',
       description:
-        'Your love, blessings, and presence are the greatest gifts we could ever ask for.',
+        'Your love, blessings, and gracious presence are the greatest gifts we could ever ask for.',
     },
     rsvp: {
       heading: 'RSVP',
@@ -255,188 +231,179 @@ export const INVITE_CONTENT: Record<Language, InviteContent> = {
       attendingLabel: 'Will you be attending?',
       attendingPlaceholder: 'Select...',
       attendingOptions: [
-        { value: 'yes-all', label: 'Joyfully Attending All Events' },
-        { value: 'yes-ceremony', label: 'Attending Wedding Ceremony Only' },
-        { value: 'yes-reception', label: 'Attending Reception Only' },
+        { value: 'yes-all', label: 'Joyfully Attending All Ceremonies' },
+        { value: 'yes-wedding', label: 'Attending Wedding Ceremony (Dec 18)' },
+        {
+          value: 'yes-prewedding',
+          label: 'Attending Pre-Wedding Events (Dec 16–17)',
+        },
         { value: 'no', label: 'Regretfully Unable to Attend' },
       ],
       guestsLabel: 'Number of Guests',
       guestsPlaceholder: 'e.g., 2',
-      messageLabel: 'Your Message',
-      messagePlaceholder: 'Write your wishes for Zayn & Nora...',
+      messageLabel: 'Your Blessings & Message',
+      messagePlaceholder:
+        'Write your warm wishes for Mayuresh & Anuja...',
       submit: 'Send Message',
       thankYouTitle: 'Thank You for Your RSVP!',
       thankYouBody:
-        'Your warm wishes and response have been recorded. We cannot wait to celebrate together.',
+        'Your warm wishes and response have been recorded. We look forward to celebrating with you in Nagpur.',
       editRsvp: 'Update Response',
       validationName: 'Please enter your name.',
       validationStatus: 'Please select whether you will be attending.',
     },
     footer: {
       closing: "We can't wait to celebrate with you!",
-      couple: 'Zayn & Nora',
-      brand: 'Royal Grace · Zayn & Nora',
-      useDesign: 'Back to Top',
+      couple: 'Mayuresh & Anuja',
+      brand: 'Mayuresh & Anuja · Nagpur, Dec 2026',
       backToTop: 'Back to Top',
       replayDoors: 'Replay Entrance',
     },
   },
-  ar: {
+  hi: {
     langLabel: 'English',
-    musicPlay: 'تشغيل الموسيقى',
-    musicMute: 'إيقاف الموسيقى',
-    scrollCue: 'مرر لفتح الدعوة',
-    tapToOpen: 'اضغط لفتح الدعوة',
-    doorSubtitle: 'دعوة زفاف',
-    eyebrow: 'نتشرف بدعوتكم لحفل زفافنا',
-    groomName: 'زين',
-    groomLineage: 'نجل السيد والسيدة مالك',
-    groomCredentials: 'بكالوريوس وماجستير علوم البيانات',
-    ampersand: 'و',
-    brideName: 'نورا',
-    brideLineage: 'كريمة السيد والسيدة ناصر',
-    brideCredentials: 'دكتوراه في طب الأطفال',
+    musicPlay: 'संगीत चलाएं',
+    musicMute: 'संगीत रोकें',
+    scrollCue: 'नीचे स्क्रॉल करें',
+    tapToOpen: 'खोलने के लिए टैप करें',
+    doorSubtitle: 'विवाह निमंत्रण',
+    monogram: 'M & A',
+    eyebrow: 'स्नेहिल आमंत्रण',
+    groomName: 'मयूरेश',
+    ampersand: 'एवं',
+    brideName: 'अनुजा',
+    heroDateLine: 'शुक्रवार, 18 दिसम्बर 2026 · शाम 7:00 बजे',
     welcomeMessage:
-      'يشرفنا الترحيب بكم في حفل زفاف زين ونورا. ومع بداية رحلتهما معاً بالإيمان والمحبة، نشكركم لمشاركتنا هذه المناسبة المباركة ❤',
+      'मयूरेश एवं अनुजा के पावन परिणय सूत्र में बंधने के शुभ अवसर पर आप सपरिवार सादर आमंत्रित हैं। आपका स्नेह और आशीर्वाद हमारे लिए अनमोल है ❤',
     scratch: {
-      heading: 'امسح للكشف عن الموعد',
-      hint: 'مرر إصبعك أو المؤشر فوق القلب بلطف',
-      revealAll: 'كشف الكل',
-      reset: 'إعادة المسح',
-      youreInvited: 'أهلاً وسهلاً بكم!',
-      date: '٣١ يناير ٢٠٢٧',
-      day: 'الأحد',
-      time: '١٠:٣٠ صباحاً',
-      saveTheDate: 'احفظ الموعد (.ics)',
-      addGoogleCalendar: 'إضافة إلى تقويم Google',
+      heading: 'तिथि देखने के लिए स्क्रैच करें',
+      hint: 'अपनी उंगली या कर्सर से दिल को हल्के से रगड़ें',
+      revealAll: 'सभी देखें',
+      reset: 'फिर से स्क्रैच करें',
+      youreInvited: 'आप सादर आमंत्रित हैं!',
+      date: '18 दिसम्बर 2026',
+      day: 'शुक्रवार',
+      time: 'शाम 7:00 बजे',
+      saveTheDate: 'तारीख सहेजें (.ics)',
+      addGoogleCalendar: 'Google कैलेंडर में जोड़ें',
     },
     countdown: {
-      heading: 'العد التنازلي ليوم العمر',
-      days: 'أيام',
-      hours: 'ساعات',
-      minutes: 'دقائق',
-      seconds: 'ثوانٍ',
-      celebrationBegun: 'لقد بدأ الاحتفال!',
+      heading: 'शुभ घड़ी की प्रतीक्षा',
+      days: 'दिन',
+      hours: 'घंटे',
+      minutes: 'मिनट',
+      seconds: 'सेकंड',
+      celebrationBegun: 'शुभ उत्सव प्रारंभ हो चुका है!',
     },
     timeline: {
-      heading: 'برنامج الحفل',
+      heading: 'विवाह कार्यक्रम',
       groups: [
         {
-          date: 'الأحد، ٣١ يناير ٢٠٢٧',
+          date: 'शुक्रवार, 18 दिसम्बर 2026',
           events: [
             {
-              time: '١٠:٠٠ ص',
-              title: 'استقبال الضيوف',
-              subtitle: 'أهلاً بكم.. ❤',
-            },
-            {
-              time: '١٠:٣٠ ص',
-              title: 'مراسم الزفاف',
-              subtitle: 'حضوركم يسعدنا ويكمل فرحتنا!',
-            },
-          ],
-        },
-        {
-          date: 'الثلاثاء، ٢ فبراير ٢٠٢٧',
-          events: [
-            {
-              time: '٧:٣٠ م',
-              title: 'حفل الاستقبال',
-              subtitle: 'عشاء وموسيقى واحتفال بهيج',
+              time: 'शाम 7:00 बजे',
+              title: 'शुभ विवाह समारोह',
+              subtitle:
+                'रॉयल सेलिब्रेशन, नाका नं. 2, शगुन लॉन के पास, कामठी रोड, नागपुर',
             },
           ],
         },
       ],
     },
     venue: {
-      heading: 'مكان الحفل',
-      name: 'قاعة القصر الكبير (Grand Palace Hall)',
-      address: 'وسط المدينة، لندن',
-      openMaps: 'افتح في خرائط Google',
-      directionsHint: 'وسط لندن · وصول سهل بالمترو والحافلات',
+      heading: 'विवाह स्थल',
+      name: 'रॉयल सेलिब्रेशन, नाका नं. 2',
+      address: 'शगुन लॉन के पास, कामठी रोड, नागपुर - 440026',
+      openMaps: 'Google Maps में खोलें',
+      directionsHint: 'विवाह एवं संगीत समारोह स्थल',
+      homeVenueLabel: 'मेहंदी एवं हल्दी स्थल',
+      homeVenueName: 'आशीर्वाद, प्लॉट नं. 77',
+      homeVenueAddress:
+        'अनुपम सोसाइटी, फ्रेंड्स कॉलोनी, काटोल रोड, नागपुर - 440013',
+      homeVenueMaps: 'आशीर्वाद का मार्ग देखें',
     },
     dressCode: {
-      heading: 'الزي الرسمي',
-      womenLabel: 'النساء',
-      womenDesc: 'أزياء رسمية أنيقة بألوان الباستيل أو الأحجار الكريمة',
-      menLabel: 'الرجال',
-      menDesc: 'بدلة رسمية أو زي تقليدي أنيق',
+      heading: 'परिधान',
+      womenLabel: 'महिलाएं',
+      womenDesc: 'पारंपरिक साड़ी, लहंगा या उत्सव के पेस्टल व सुंदर परिधान',
+      menLabel: 'पुरुष',
+      menDesc: 'कुर्ता-पायजामा, शेरवानी, बंदगला या औपचारिक सूट',
     },
     preWedding: {
-      heading: 'احتفالات ما قبل الزفاف',
+      heading: 'विवाह पूर्व कार्यक्रम',
       groups: [
         {
-          date: 'الخميس، ٢٨ يناير ٢٠٢٧',
+          date: 'बुधवार, 16 दिसम्बर 2026',
           events: [
             {
-              time: '٨:٣٠ م',
-              title: 'ليلة الحناء (المهندي)',
-              subtitle: 'في منزل العروس',
+              time: 'दिन में',
+              title: 'अनुजा की मेहंदी रस्म',
+              subtitle:
+                'आशीर्वाद, प्लॉट नं. 77, अनुपम सोसाइटी, फ्रेंड्स कॉलोनी, काटोल रोड, नागपुर',
             },
           ],
         },
         {
-          date: 'الجمعة، ٢٩ يناير ٢٠٢٧',
+          date: 'गुरुवार, 17 दिसम्बर 2026',
           events: [
             {
-              time: '٨:٠٠ م',
-              title: 'احتفال الهالدي',
-              subtitle: 'في منزل العريس',
+              time: 'दोपहर 12:00 बजे',
+              title: 'हल्दी समारोह',
+              subtitle:
+                'आशीर्वाद, प्लॉट नं. 77, अनुपम सोसाइटी, फ्रेंड्स कॉलोनी, काटोल रोड, नागपुर - 440013',
+            },
+            {
+              time: 'संध्या समय',
+              title: 'संगीत संध्या',
+              subtitle:
+                'रॉयल सेलिब्रेशन, नाका नं. 2, शगुन लॉन के पास, कामठी रोड, नागपुर - 440026',
             },
           ],
         },
       ],
     },
-    transportation: {
-      heading: 'المواصلات',
-      description:
-        'تتوفر خدمة حافلات مجانية من وسط المدينة إلى قاعة الحفل. نقطة التجمع: المحطة المركزية الساعة ٣:٣٠ عصراً.',
-    },
-    accommodation: {
-      heading: 'الإقامة الفندقية',
-      descriptionPrefix:
-        'أسعار خاصة لضيوفنا في فندق القصر الكبير (٥ دقائق من القاعة). استخدم الرمز ',
-      code: 'WEDDING2026',
-      descriptionSuffix: ' عند الحجز.',
-      copyCode: 'نسخ الرمز',
-      copied: 'تم النسخ!',
-    },
     gifts: {
-      heading: 'الهدايا',
+      heading: 'आशीर्वाद एवं शुभकामनाएं',
       description:
-        'محبتكم ودعاؤكم وحضوركم معنا هو أجمل هدية يمكن أن نتمناها.',
+        'आपका स्नेह, आशीर्वाद और उपस्थिति ही हमारे लिए सबसे बड़ा उपहार है।',
     },
     rsvp: {
-      heading: 'تأكيد الحضور',
-      nameLabel: 'الاسم الكامل',
-      namePlaceholder: 'أدخل اسمك الكريم',
-      attendingLabel: 'هل ستحضر الحفل؟',
-      attendingPlaceholder: 'اختر...',
+      heading: 'उपस्थिति की पुष्टि (RSVP)',
+      nameLabel: 'आपका पूरा नाम',
+      namePlaceholder: 'अपना नाम लिखें',
+      attendingLabel: 'क्या आप समारोह में शामिल होंगे?',
+      attendingPlaceholder: 'चुनें...',
       attendingOptions: [
-        { value: 'yes-all', label: 'سأحضر جميع الفعاليات بكل سرور' },
-        { value: 'yes-ceremony', label: 'سأحضر مراسم الزفاف فقط' },
-        { value: 'yes-reception', label: 'سأحضر حفل الاستقبال فقط' },
-        { value: 'no', label: 'أعتذر عن عدم التمكن من الحضور' },
+        { value: 'yes-all', label: 'सभी कार्यक्रमों में सहर्ष उपस्थित रहेंगे' },
+        {
+          value: 'yes-wedding',
+          label: 'केवल विवाह समारोह में उपस्थित रहेंगे (18 दिसम्बर)',
+        },
+        {
+          value: 'yes-prewedding',
+          label: 'विवाह पूर्व कार्यक्रमों में उपस्थित रहेंगे (16–17 दिसम्बर)',
+        },
+        { value: 'no', label: 'असमर्थ, हमारी हार्दिक शुभकामनाएं' },
       ],
-      guestsLabel: 'عدد الضيوف',
-      guestsPlaceholder: 'مثال: ٢',
-      messageLabel: 'رسالتك للعروسين',
-      messagePlaceholder: 'اكتب تمنياتك الجميلة لزين ونورا...',
-      submit: 'إرسال التأكيد',
-      thankYouTitle: 'شكراً لتأكيد حضوركم!',
+      guestsLabel: 'अतिथियों की संख्या',
+      guestsPlaceholder: 'उदा. 2',
+      messageLabel: 'आपका संदेश व आशीर्वाद',
+      messagePlaceholder: 'मयूरेश और अनुजा के लिए अपनी शुभकामनाएं लिखें...',
+      submit: 'संदेश भेजें',
+      thankYouTitle: 'आपकी प्रतिक्रिया के लिए धन्यवाद!',
       thankYouBody:
-        'تم حفظ ردكم وأمنياتكم الغالية. نتطلع بشوق للاحتفال معكم.',
-      editRsvp: 'تعديل الرد',
-      validationName: 'يرجى إدخال الاسم.',
-      validationStatus: 'يرجى اختيار حالة الحضور.',
+        'आपकी उपस्थिति और शुभकामनाएं सहेज ली गई हैं। नागपुर में आपके स्वागत की प्रतीक्षा है।',
+      editRsvp: 'प्रतिक्रिया बदलें',
+      validationName: 'कृपया अपना नाम दर्ज करें।',
+      validationStatus: 'कृपया अपनी उपस्थिति का विकल्प चुनें।',
     },
     footer: {
-      closing: 'نتطلع بشوق للاحتفال معكم!',
-      couple: 'زين ونورا',
-      brand: 'Royal Grace · زين ونورا',
-      useDesign: 'العودة للأعلى',
-      backToTop: 'العودة للأعلى',
-      replayDoors: 'إعادة عرض البداية',
+      closing: 'आपके साथ इस खुशी का उत्सव मनाने के लिए हम उत्सुक हैं!',
+      couple: 'मयूरेश एवं अनुजा',
+      brand: 'मयूरेश एवं अनुजा · नागपुर, दिसम्बर 2026',
+      backToTop: 'ऊपर जाएं',
+      replayDoors: 'प्रवेश द्वार फिर देखें',
     },
   },
 };

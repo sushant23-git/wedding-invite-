@@ -2,27 +2,37 @@ export function downloadWeddingIcs(): void {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Royal Grace//Zayn and Nora Wedding//EN',
+    'PRODID:-//Mayuresh and Anuja//Wedding Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:zayn-nora-wedding-20270131@royalgrace.invite',
+    'UID:mayuresh-anuja-mehendi-20261216@wedding.invite',
     'DTSTAMP:20261212T100000Z',
-    'DTSTART:20270131T103000',
-    'DTEND:20270131T163000',
-    'SUMMARY:Wedding Ceremony of Zayn & Nora',
-    'DESCRIPTION:We are honored to welcome you to the Wedding ceremony of Zayn & Nora. Guest arrival begins at 10:00 AM, ceremony at 10:30 AM.',
-    'LOCATION:Grand Palace Hall, City centre, London',
+    'DTSTART;VALUE=DATE:20261216',
+    'DTEND;VALUE=DATE:20261217',
+    "SUMMARY:Anuja's Mehendi Ceremony",
+    'DESCRIPTION:We cordially invite you to the Mehendi Ceremony of Anuja.',
+    'LOCATION:Ashirwad, Plot No. 77, Anupam Society, Friends Colony, Katol Road, Nagpur - 440013',
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'BEGIN:VEVENT',
-    'UID:zayn-nora-reception-20270202@royalgrace.invite',
+    'UID:mayuresh-anuja-haldi-20261217@wedding.invite',
     'DTSTAMP:20261212T100000Z',
-    'DTSTART:20270202T193000',
-    'DTEND:20270202T233000',
-    'SUMMARY:Wedding Reception of Zayn & Nora',
-    'DESCRIPTION:Evening reception celebrating Zayn & Nora.',
-    'LOCATION:Grand Palace Hall, City centre, London',
+    'DTSTART:20261217T063000Z',
+    'DTEND:20261217T103000Z',
+    'SUMMARY:Haldi Ceremony - Mayuresh & Anuja',
+    'DESCRIPTION:Be our guest at the Haldi Ceremony of Mayuresh & Anuja at 12:00 PM.',
+    'LOCATION:Ashirwad, Plot No. 77, Anupam Society, Friends Colony, Katol Road, Nagpur - 440013',
+    'STATUS:CONFIRMED',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'UID:mayuresh-anuja-wedding-20261218@wedding.invite',
+    'DTSTAMP:20261212T100000Z',
+    'DTSTART:20261218T133000Z',
+    'DTEND:20261218T180000Z',
+    'SUMMARY:Wedding Ceremony of Mayuresh & Anuja',
+    'DESCRIPTION:Mayuresh & Anuja seek your blessings as they unite in sacred marriage and celebrate this auspicious occasion at 7:00 PM IST.',
+    'LOCATION:Royal Celebration, Naka No. 2, Near Shagun Lawn, Kamptee Road, Nagpur - 440026',
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -32,7 +42,7 @@ export function downloadWeddingIcs(): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Zayn-and-Nora-Save-the-Date.ics';
+  link.download = 'Mayuresh-and-Anuja-Wedding.ics';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -42,11 +52,12 @@ export function downloadWeddingIcs(): void {
 export function getGoogleCalendarUrl(): string {
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: 'Wedding Ceremony of Zayn & Nora',
-    dates: '20270131T103000/20270131T163000',
+    text: 'Wedding Ceremony of Mayuresh & Anuja',
+    dates: '20261218T133000Z/20261218T180000Z',
     details:
-      'We are honored to welcome you to the Wedding ceremony of Zayn & Nora. Guest arrival at 10:00 AM.',
-    location: 'Grand Palace Hall, City centre, London',
+      'Mayuresh & Anuja seek your blessings as they unite in sacred marriage at 7:00 PM.',
+    location:
+      'Royal Celebration, Naka No. 2, Near Shagun Lawn, Kamptee Road, Nagpur - 440026',
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }

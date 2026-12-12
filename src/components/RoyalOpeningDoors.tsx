@@ -19,7 +19,6 @@ export const RoyalOpeningDoors: React.FC<RoyalOpeningDoorsProps> = ({
 }) => {
   const [stage, setStage] = useState<DoorStage>('closed');
   const t = INVITE_CONTENT[lang];
-  const isRtl = lang === 'ar';
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -62,7 +61,7 @@ export const RoyalOpeningDoors: React.FC<RoyalOpeningDoorsProps> = ({
           handleOpenDoors();
         }
       }}
-      dir={isRtl ? 'rtl' : 'ltr'}
+      dir="ltr"
       className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#F4EDE0]/40 select-none focus:outline-none ${
         isOpening ? 'pointer-events-none' : 'cursor-pointer'
       }`}
@@ -87,7 +86,7 @@ export const RoyalOpeningDoors: React.FC<RoyalOpeningDoorsProps> = ({
           src="./images/royal-door-cream-wing.jpg"
           alt=""
           aria-hidden="true"
-          className="h-full w-[102.5%] max-w-none object-cover object-[100%_45%]"
+          className="h-full w-[105%] max-w-none object-cover object-[96%_45%]"
         />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1 bg-gradient-to-b from-[#B99352]/40 via-[#DFC289] to-[#B99352]/40" />
       </div>
@@ -105,7 +104,7 @@ export const RoyalOpeningDoors: React.FC<RoyalOpeningDoorsProps> = ({
             src="./images/royal-door-cream-wing.jpg"
             alt=""
             aria-hidden="true"
-            className="h-full w-[102.5%] max-w-none object-cover object-[100%_45%]"
+            className="h-full w-[105%] max-w-none object-cover object-[96%_45%]"
           />
         </div>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#B99352]/40 via-[#DFC289] to-[#B99352]/40" />
@@ -127,8 +126,8 @@ export const RoyalOpeningDoors: React.FC<RoyalOpeningDoorsProps> = ({
           {/* Cream & Sage Monogram Crest */}
           <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#C9A25E]/80 bg-[radial-gradient(circle_at_35%_30%,#FFFDF8_0%,#EFE5D1_85%)] shadow-[0_6px_20px_rgba(168,136,78,0.22)] sm:h-24 sm:w-24">
             <div className="pointer-events-none absolute inset-1.5 rounded-full border border-[#3F593A]/25" />
-            <span className="font-script-display whitespace-nowrap text-[26px] leading-none text-[#3F593A] sm:text-[32px]">
-              {lang === 'ar' ? 'ز · ن' : 'Z & N'}
+            <span className="font-script-display whitespace-nowrap pr-0.5 text-[22px] leading-none text-[#3F593A] sm:text-[26px]">
+              {t.monogram}
             </span>
           </div>
 

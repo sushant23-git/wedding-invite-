@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowUp,
-  Check,
   ChevronDown,
-  Copy,
   Globe,
   Music,
   RotateCcw,
@@ -31,18 +29,16 @@ import { ambientAudio } from './utils/ambientAudio';
 export function App() {
   const [lang, setLang] = useState<Language>('en');
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
   const [heroEntered, setHeroEntered] = useState(false);
   const [doorRunKey, setDoorRunKey] = useState(0);
   const [showDoors, setShowDoors] = useState(true);
 
   const t = INVITE_CONTENT[lang];
-  const isRtl = lang === 'ar';
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-  }, [lang, isRtl]);
+    document.documentElement.dir = 'ltr';
+  }, [lang]);
 
   useEffect(() => {
     return () => {
@@ -70,16 +66,6 @@ export function App() {
     setMusicPlaying(nextState);
   };
 
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(t.accommodation.code);
-      setCopiedCode(true);
-      window.setTimeout(() => setCopiedCode(false), 2200);
-    } catch {
-      setCopiedCode(false);
-    }
-  };
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -93,7 +79,7 @@ export function App() {
   return (
     <div
       className="relative min-h-screen overflow-x-hidden bg-[#E7DECB]"
-      dir={isRtl ? 'rtl' : 'ltr'}
+      dir="ltr"
     >
       {/* Opening Royal Doors Intro */}
       {showDoors && (
@@ -145,7 +131,7 @@ export function App() {
 
           <button
             type="button"
-            onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+            onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
             className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-[#3F593A] px-3.5 py-1.5 text-xs font-medium text-[#FAF6EE] shadow-sm transition-colors duration-200 hover:bg-[#31472D]"
           >
             <Globe className="h-3.5 w-3.5" />
@@ -200,19 +186,13 @@ export function App() {
               }`}
               style={{ transitionDelay: heroEntered ? '340ms' : '0ms' }}
             >
-              <h1 className="font-script-display mt-0.5 text-[46px] leading-none text-[#3F593A] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] sm:text-6xl">
+              <h1 className="font-script-display mt-1 text-[44px] leading-none text-[#3F593A] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] sm:text-6xl">
                 {t.groomName}
               </h1>
-              <p className="mt-1 text-xs font-medium text-[#4D4236] sm:text-sm">
-                {t.groomLineage}
-              </p>
-              <p className="text-[11px] text-[#6C6053] sm:text-xs">
-                {t.groomCredentials}
-              </p>
             </div>
 
             <span
-              className={`my-1.5 font-serif text-base italic text-[#8D7C62] transition-all duration-500 sm:my-2.5 sm:text-lg ${
+              className={`my-2 font-serif text-lg italic text-[#8D7C62] transition-all duration-500 sm:my-3 sm:text-xl ${
                 heroEntered ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
               }`}
               style={{ transitionDelay: heroEntered ? '460ms' : '0ms' }}
@@ -228,14 +208,11 @@ export function App() {
               }`}
               style={{ transitionDelay: heroEntered ? '560ms' : '0ms' }}
             >
-              <h2 className="font-script-display text-[46px] leading-none text-[#3F593A] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] sm:text-6xl">
+              <h2 className="font-script-display text-[44px] leading-none text-[#3F593A] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] sm:text-6xl">
                 {t.brideName}
               </h2>
-              <p className="mt-1 text-xs font-medium text-[#4D4236] sm:text-sm">
-                {t.brideLineage}
-              </p>
-              <p className="text-[11px] text-[#6C6053] sm:text-xs">
-                {t.brideCredentials}
+              <p className="mt-3 text-xs font-medium tracking-wider text-[#4D4236] sm:text-sm">
+                {t.heroDateLine}
               </p>
             </div>
           </div>
@@ -260,9 +237,7 @@ export function App() {
           </div>
         </header>
 
-        {/* BODY: Botanical Watercolor Bordered Editorial Invitation
-            Padding px-11 (44px) on mobile & sm:px-20 (80px) on wider screens
-            strictly clears the w-8 / sm:w-12 floral vine borders on all screen sizes */}
+        {/* BODY: Botanical Watercolor Bordered Editorial Invitation */}
         <div
           id="welcome-section"
           className="relative px-11 pt-12 pb-16 sm:px-20 sm:pt-14 sm:pb-20"
@@ -296,7 +271,7 @@ export function App() {
                   {t.scratch.heading}
                 </h2>
                 <FlourishDivider compact />
-                <ScratchHeart copy={t.scratch} isRtl={isRtl} />
+                <ScratchHeart copy={t.scratch} isRtl={false} />
               </section>
             </RevealOnScroll>
 
@@ -336,7 +311,7 @@ export function App() {
               </section>
             </RevealOnScroll>
 
-            {/* Program Timeline */}
+            {/* Wedding Program */}
             <RevealOnScroll>
               <section id="timeline" aria-labelledby="heading-timeline">
                 <SectionBadge icon="clock" />
@@ -372,7 +347,57 @@ export function App() {
                                 {ev.title}
                               </p>
                               {ev.subtitle && (
-                                <p className="text-xs text-[#6C6053]">
+                                <p className="text-xs leading-relaxed text-[#6C6053]">
+                                  {ev.subtitle}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </RevealOnScroll>
+
+            {/* Pre-Wedding Events (Mehendi, Haldi & Sangeet) */}
+            <RevealOnScroll>
+              <section id="pre-wedding" aria-labelledby="heading-pre-wedding">
+                <SectionBadge icon="henna" />
+                <h2
+                  id="heading-pre-wedding"
+                  className="font-script-display text-[34px] text-[#3F593A] sm:text-[42px]"
+                >
+                  {t.preWedding.heading}
+                </h2>
+                <FlourishDivider compact />
+
+                <div className="mx-auto w-full max-w-sm space-y-6">
+                  {t.preWedding.groups.map((group) => (
+                    <div key={group.date} className="space-y-3">
+                      <h3 className="text-xs font-semibold tracking-[0.14em] text-[#5E5245] uppercase">
+                        {group.date}
+                      </h3>
+                      <div className="space-y-3">
+                        {group.events.map((ev) => (
+                          <div
+                            key={`${group.date}-${ev.title}`}
+                            className="grid grid-cols-[1fr_auto_1fr] items-baseline gap-2.5 text-sm sm:gap-3"
+                          >
+                            <span className="min-w-0 text-end text-xs font-semibold text-[#3F593A] sm:text-sm">
+                              {ev.time}
+                            </span>
+                            <span
+                              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A25E]"
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0 text-start">
+                              <p className="font-serif text-[15px] font-semibold text-[#3B332B] sm:text-base">
+                                {ev.title}
+                              </p>
+                              {ev.subtitle && (
+                                <p className="text-xs leading-relaxed text-[#6C6053]">
                                   {ev.subtitle}
                                 </p>
                               )}
@@ -426,10 +451,10 @@ export function App() {
                       aria-hidden="true"
                     >
                       <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#E8C5C0]" />
-                      <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#D9D1E4]" />
+                      <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#F2D16B]" />
                       <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#3F593A]" />
                       <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#1F4E5F]" />
-                      <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#7A2E3A]" />
+                      <span className="h-3.5 w-3.5 rounded-full border border-[#CFC0A4] bg-[#8D2B3E]" />
                     </div>
                   </div>
 
@@ -445,115 +470,7 @@ export function App() {
               </section>
             </RevealOnScroll>
 
-            {/* Pre-Wedding Events */}
-            <RevealOnScroll>
-              <section id="pre-wedding" aria-labelledby="heading-pre-wedding">
-                <SectionBadge icon="henna" />
-                <h2
-                  id="heading-pre-wedding"
-                  className="font-script-display text-[34px] text-[#3F593A] sm:text-[42px]"
-                >
-                  {t.preWedding.heading}
-                </h2>
-                <FlourishDivider compact />
-
-                <div className="mx-auto w-full max-w-sm space-y-5">
-                  {t.preWedding.groups.map((group) => (
-                    <div key={group.date} className="space-y-2.5">
-                      <h3 className="text-xs font-semibold tracking-[0.14em] text-[#5E5245] uppercase">
-                        {group.date}
-                      </h3>
-                      {group.events.map((ev) => (
-                        <div
-                          key={`${group.date}-${ev.title}`}
-                          className="grid grid-cols-[1fr_auto_1fr] items-baseline gap-2.5 text-sm sm:gap-3"
-                        >
-                          <span className="min-w-0 text-end text-xs font-semibold text-[#3F593A] sm:text-sm">
-                            {ev.time}
-                          </span>
-                          <span
-                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A25E]"
-                            aria-hidden="true"
-                          />
-                          <div className="min-w-0 text-start">
-                            <p className="font-serif text-[15px] font-semibold text-[#3B332B] sm:text-base">
-                              {ev.title}
-                            </p>
-                            {ev.subtitle && (
-                              <p className="text-xs text-[#6C6053]">
-                                {ev.subtitle}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </RevealOnScroll>
-
-            {/* Transportation */}
-            <RevealOnScroll>
-              <section id="transportation" aria-labelledby="heading-transport">
-                <SectionBadge icon="shuttle" />
-                <h2
-                  id="heading-transport"
-                  className="font-script-display text-[34px] text-[#3F593A] sm:text-[42px]"
-                >
-                  {t.transportation.heading}
-                </h2>
-                <FlourishDivider compact />
-                <p className="mx-auto max-w-xs text-sm leading-relaxed text-[#5B5044] sm:max-w-sm">
-                  {t.transportation.description}
-                </p>
-              </section>
-            </RevealOnScroll>
-
-            {/* Accommodation */}
-            <RevealOnScroll>
-              <section
-                id="accommodation"
-                aria-labelledby="heading-accommodation"
-              >
-                <SectionBadge icon="hotel" />
-                <h2
-                  id="heading-accommodation"
-                  className="font-script-display text-[34px] text-[#3F593A] sm:text-[42px]"
-                >
-                  {t.accommodation.heading}
-                </h2>
-                <FlourishDivider compact />
-                <p className="mx-auto max-w-xs text-sm leading-relaxed text-[#5B5044] sm:max-w-sm">
-                  {t.accommodation.descriptionPrefix}
-                  <span className="font-semibold text-[#3F593A]">
-                    {t.accommodation.code}
-                  </span>
-                  {t.accommodation.descriptionSuffix}
-                </p>
-                <button
-                  type="button"
-                  onClick={handleCopyCode}
-                  className="mt-3 inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#CFC0A4] bg-[#FAF6EE] px-4 py-1.5 text-xs font-medium text-[#3F593A] transition-colors hover:bg-[#EFE6D6]"
-                >
-                  {copiedCode ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>{t.accommodation.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>
-                        {t.accommodation.copyCode}: {t.accommodation.code}
-                      </span>
-                    </>
-                  )}
-                </button>
-              </section>
-            </RevealOnScroll>
-
-            {/* Gifts */}
+            {/* Blessings & Wishes */}
             <RevealOnScroll>
               <section id="gifts" aria-labelledby="heading-gifts">
                 <SectionBadge icon="gift" />

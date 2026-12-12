@@ -15,7 +15,7 @@ interface StoredRsvp {
   submittedAt: string;
 }
 
-const STORAGE_KEY = 'royal-grace-zayn-nora-rsvp';
+const STORAGE_KEY = 'royal-grace-mayuresh-anuja-rsvp';
 
 export const RsvpForm: React.FC<RsvpFormProps> = ({ copy }) => {
   const [name, setName] = useState('');
