@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+*.mp4
+.DS_Store
+Thumbs.db
